@@ -1,0 +1,50 @@
+# Christmas Eve invitation
+
+A static, mobile-first digital invitation: an opening envelope, a cinematic hero, a handwritten letter, a live countdown, event details with an **Add to Calendar** button, and a closing Christmas scene.
+
+Plain HTML, CSS and vanilla JavaScript. No build step, no dependencies, no tracking, no forms.
+
+## Customising the invitation
+
+Everything personal lives in the `CONFIG` object at the top of [`script.js`](script.js):
+
+```js
+const CONFIG = {
+  host: '[Host Name]',                  // sign-off in the letter + "Hosted by"
+  venue: '[Venue to be announced]',     // "Venue" + calendar location
+  eventTitle: 'Christmas Eve',          // title of the calendar event
+  eventStart: '2026-12-24T20:00:00+05:30', // ISO 8601 WITH offset: drives countdown, date text and .ics
+  timeZone: 'Asia/Kolkata',             // IANA zone used to display the date
+  timeLabel: '8 PM onwards',            // friendly time text
+  calendarDurationHours: 4,             // calendar entries need an end time
+};
+```
+
+- While `host` or `venue` is still in `[square brackets]`, it is shown on the page but left out of the calendar file.
+- The `.ics` times are written in UTC, so every calendar app converts them to the guest's own time zone.
+- The page text ("Let's celebrate", the letter, etc.) is plain HTML in [`index.html`](index.html).
+
+## Publishing on GitHub Pages
+
+1. Push to GitHub, then **Settings → Pages → Deploy from a branch → `main` / root**.
+2. If your Pages URL is not `https://nishantaggarwal065.github.io/christmas-invite/`, update it in the `<head>` of `index.html`: `canonical`, `og:url`, `og:image` and `twitter:image` must be absolute URLs.
+3. WhatsApp caches link previews. After changing `assets/og-image.jpg`, share the link with a `?v=2` suffix to refresh it.
+
+## Behaviour notes
+
+- **Opening animation:** about 1.9 s, skippable, and not replayed in the same browser session (`sessionStorage`). To see it again, open a new tab or clear session storage.
+- **Reduced motion:** `prefers-reduced-motion` turns off snowfall, twinkling, parallax and sway, and swaps the envelope for a quick fade.
+- **Music:** none. No licensed audio file is included, so there is deliberately no music button. To add one, place a licensed file in `assets/` and add a toggle that only plays after a click.
+- **Performance:** offscreen sections pause their animations, parallax runs on fine-pointer desktops only, and snow density is reduced on small screens.
+
+## Project layout
+
+```
+index.html        markup and metadata
+styles.css        all styling and animation
+script.js         CONFIG, countdown, .ics, envelope, atmosphere
+assets/
+  fonts/          self-hosted woff2 (Cormorant Garamond, Great Vibes, Lora, Montserrat — SIL OFL)
+  img/            hand-built SVG illustrations and textures
+  favicon.svg, apple-touch-icon.png, og-image.jpg
+```
