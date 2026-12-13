@@ -7,8 +7,9 @@
    CONFIG — edit these values to personalise the invitation.
    (See README.md → "Customising the invitation".)
 
-   host                   Name shown in the letter sign-off and "Hosted by".
-   venue                  Venue shown under "Venue" and used as the calendar location.
+   venue                  Street address shown under "Venue" and used as the calendar location.
+   landmark               Nearby landmark shown under the address.
+   mapsUrl                Google Maps link for the "View on Google Maps" button.
    eventTitle             Title of the downloadable calendar event.
    eventStart             Start date & time as an ISO 8601 string WITH a UTC offset.
                           Drives the countdown, the displayed date and the .ics file.
@@ -18,8 +19,9 @@
                           "onwards", but calendar events need an end time).
    -------------------------------------------------------------------------- */
 const CONFIG = {
-  host: '[Host Name]',
-  venue: '[Venue to be announced]',
+  venue: 'House number 3067, Sector 57, Gurgaon',
+  landmark: 'MKM MARKET',
+  mapsUrl: 'https://maps.app.goo.gl/P21AtjnLuJP2MUo57',
   eventTitle: 'Christmas Eve',
   eventStart: '2026-12-24T20:00:00+05:30',
   timeZone: 'Asia/Kolkata',
@@ -46,7 +48,7 @@ const CONFIG = {
    * ------------------------------------------------------------------ */
   function bindConfig() {
     const start = new Date(CONFIG.eventStart);
-    const values = { host: CONFIG.host, venue: CONFIG.venue, time: CONFIG.timeLabel };
+    const values = { venue: CONFIG.venue, landmark: CONFIG.landmark, time: CONFIG.timeLabel };
     if (!Number.isNaN(start.getTime())) {
       const part = (opts) => new Intl.DateTimeFormat('en-GB', { timeZone: CONFIG.timeZone, ...opts }).format(start);
       values.weekday = part({ weekday: 'long' });
@@ -60,6 +62,8 @@ const CONFIG = {
     });
     const cardDate = $('.card-date');
     if (cardDate && values.dateShort) cardDate.textContent = values.dateShort;
+    const mapLink = $('#map-link');
+    if (mapLink && CONFIG.mapsUrl) mapLink.href = CONFIG.mapsUrl;
   }
 
   /* ------------------------------------------------------------------ *
@@ -313,7 +317,8 @@ const CONFIG = {
     const start = new Date(CONFIG.eventStart);
     const end = new Date(start.getTime() + CONFIG.calendarDurationHours * 3600 * 1000);
     const details = [CONFIG.timeLabel];
-    if (!isPlaceholder(CONFIG.host)) details.push(`Hosted by ${CONFIG.host}`);
+    if (CONFIG.landmark) details.push(`Landmark: ${CONFIG.landmark}`);
+    if (CONFIG.mapsUrl) details.push(`Google Maps: ${CONFIG.mapsUrl}`);
 
     // Times are written in UTC (the instant is exact: 8 PM IST = 14:30 UTC),
     // so every calendar app converts them to the guest's own time zone.

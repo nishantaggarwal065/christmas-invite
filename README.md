@@ -10,8 +10,9 @@ Everything personal lives in the `CONFIG` object at the top of [`script.js`](scr
 
 ```js
 const CONFIG = {
-  host: '[Host Name]',                  // sign-off in the letter + "Hosted by"
-  venue: '[Venue to be announced]',     // "Venue" + calendar location
+  venue: 'House number 3067, Sector 57, Gurgaon', // "Venue" + calendar location
+  landmark: 'MKM MARKET',               // shown under the address
+  mapsUrl: 'https://maps.app.goo.gl/P21AtjnLuJP2MUo57', // "View on Google Maps" link
   eventTitle: 'Christmas Eve',          // title of the calendar event
   eventStart: '2026-12-24T20:00:00+05:30', // ISO 8601 WITH offset: drives countdown, date text and .ics
   timeZone: 'Asia/Kolkata',             // IANA zone used to display the date
@@ -20,7 +21,7 @@ const CONFIG = {
 };
 ```
 
-- While `host` or `venue` is still in `[square brackets]`, it is shown on the page but left out of the calendar file.
+- The landmark and Maps link are also added to the calendar event's description.
 - The `.ics` times are written in UTC, so every calendar app converts them to the guest's own time zone.
 - The page text ("Let's celebrate", the letter, etc.) is plain HTML in [`index.html`](index.html).
 
