@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6ead2"/><stop offset="1" stop-color="#ead9b8"/></linearGradient>
+<radialGradient id="pin" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#c8394f"/><stop offset=".55" stop-color="#8c2338"/><stop offset="1" stop-color="#5a0d1b"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#FFC978" stop-opacity=".75"/><stop offset="1" stop-color="#FFC978" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#b89a66" opacity=".35"/></pattern>
+</defs>
+<rect width="400" height="240" fill="url(#bg)"/>
+<rect width="400" height="240" fill="url(#dots)"/>
+
+<!-- park -->
+<path d="M268 14H388V92H300C284 92 272 80 268 64Z" fill="#cfd9b8"/>
+<path d="M278 28H378V82H306C292 82 282 74 278 62Z" fill="none" stroke="#9db487" stroke-width="1" stroke-dasharray="3 4"/>
+<g fill="#7fa07a"><circle cx="300" cy="40" r="6"/><circle cx="326" cy="54" r="7"/><circle cx="352" cy="38" r="6"/><circle cx="346" cy="68" r="5"/><circle cx="312" cy="68" r="5"/></g>
+
+<!-- blocks -->
+<g fill="#e2cfa6" stroke="#cdb685" stroke-width="1">
+<rect x="14" y="14" width="96" height="62" rx="3"/><rect x="128" y="14" width="120" height="62" rx="3"/>
+<rect x="14" y="100" width="62" height="54" rx="3"/><rect x="94" y="100" width="70" height="54" rx="3"/>
+<rect x="232" y="106" width="70" height="54" rx="3"/><rect x="320" y="106" width="66" height="54" rx="3"/>
+<rect x="14" y="176" width="130" height="50" rx="3"/><rect x="162" y="176" width="86" height="50" rx="3"/><rect x="266" y="176" width="120" height="50" rx="3"/>
+</g>
+
+<!-- roads -->
+<g fill="none" stroke-linecap="round">
+<g stroke="#cdb685" stroke-width="15"><path d="M0 90H400"/><path d="M0 166H400"/><path d="M118 0V240"/><path d="M256 0V240"/><path d="M312 98V240"/></g>
+<g stroke="#fffaf0" stroke-width="11"><path d="M0 90H400"/><path d="M0 166H400"/><path d="M118 0V240"/><path d="M256 0V240"/><path d="M312 98V240"/></g>
+<g stroke="#D4AF77" stroke-width="1.2" stroke-dasharray="7 7" opacity=".9"><path d="M0 90H400"/><path d="M0 166H400"/><path d="M118 0V240"/><path d="M256 0V240"/></g>
+</g>
+
+<!-- location glow + pin -->
+<circle cx="187" cy="128" r="46" fill="url(#halo)"/>
+<ellipse cx="187" cy="150" rx="13" ry="4.5" fill="#400D1B" opacity=".25"/>
+<path d="M187 148C187 148 168 126 168 112a19 19 0 0 1 38 0C206 126 187 148 187 148Z" fill="url(#pin)" stroke="#FFF4E0" stroke-width="2"/>
+<path d="M187 101C187.9 108.4 191.2 111.6 198.6 112.5C191.2 113.4 187.9 116.6 187 124C186.1 116.6 182.8 113.4 175.4 112.5C182.8 111.6 186.1 108.4 187 101Z" fill="#FFF4E0"/>
+
+<!-- compass -->
+<g transform="translate(366 206)" opacity=".85"><circle r="13" fill="#fffaf0" stroke="#D4AF77"/><path d="M0 -9L3.2 0L0 9L-3.2 0Z" fill="#781C2E"/><path d="M0 -9L3.2 0H-3.2Z" fill="#D4AF77"/></g>
+</svg>

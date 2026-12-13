@@ -434,13 +434,21 @@ html.js:not(.intro-seen) .stage { display: grid; }
 .info-item img { width: 44px; height: 44px; margin-bottom: .8rem; }
 .info-item .label { margin-bottom: .35rem; }
 .info-item dd { max-width: 18ch; font: 500 clamp(1.55rem, 1.2rem + 1.1vw, 2.1rem)/1.22 var(--f-display); font-variant-numeric: lining-nums; color: var(--ivory); overflow-wrap: anywhere; text-wrap: balance; }
-.info-item dd.venue { display: flex; flex-direction: column; align-items: center; gap: .55rem; max-width: 22ch; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); }
+.info-item dd.venue { display: flex; flex-direction: column; align-items: center; gap: .55rem; width: 100%; max-width: 340px; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); }
 .venue-landmark { font: italic 500 clamp(1.05rem, .95rem + .4vw, 1.25rem)/1.35 var(--f-display); font-variant-numeric: lining-nums; color: var(--gold); letter-spacing: .02em; }
-.map-link {
-  margin-top: .5rem; padding: .85rem .4rem; min-height: 44px; font: 500 .68rem/1.4 var(--f-label); letter-spacing: .26em; text-transform: uppercase;
-  color: var(--amber); text-decoration: underline; text-decoration-color: rgba(255, 201, 120, .45); text-underline-offset: .7em; transition: color .3s, text-decoration-color .3s;
+.map-card {
+  display: block; flex: none; width: 100%; margin-top: .9rem; overflow: hidden; text-decoration: none; color: var(--burgundy);
+  background: #ead9b8; border: 1px solid var(--gold); border-radius: 3px; outline: 1px solid rgba(212, 175, 119, .35); outline-offset: 4px;
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .6); transition: transform .45s var(--ease), box-shadow .45s var(--ease);
 }
-.map-link:hover, .map-link:focus-visible { color: var(--ivory); text-decoration-color: var(--ivory); }
+.map-card img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
+.map-card-cap {
+  display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 46px; padding: .75rem 1rem; border-top: 1px solid rgba(212, 175, 119, .7);
+  font: 500 .64rem/1.3 var(--f-label); letter-spacing: .24em; text-transform: uppercase; background: #fffaf0;
+}
+.map-card:hover, .map-card:focus-visible { transform: translateY(-3px); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .7), 0 0 30px -6px rgba(255, 201, 120, .45); }
+.map-card:hover .map-card-cap svg { transform: translate(2px, -2px); }
+.map-card-cap svg { transition: transform .3s var(--ease); }
 .cal { margin-top: clamp(1.6rem, 4vw, 2.6rem); display: flex; flex-direction: column; align-items: center; gap: .9rem; }
 .cal-note { min-height: 1.4em; font: italic 400 .9rem/1.4 var(--f-body); color: var(--gold); }
 

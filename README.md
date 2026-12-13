@@ -22,6 +22,7 @@ const CONFIG = {
 ```
 
 - The landmark and Maps link are also added to the calendar event's description.
+- The map card in the Venue section is a decorative illustration (`assets/img/map-card.svg`), not a live map. It links to `mapsUrl`, so no Google API key, script or tracking is involved.
 - The `.ics` times are written in UTC, so every calendar app converts them to the guest's own time zone.
 - The page text ("Let's celebrate", the letter, etc.) is plain HTML in [`index.html`](index.html).
 
