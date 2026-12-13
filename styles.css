@@ -355,9 +355,10 @@ html.js:not(.intro-seen) .stage { display: grid; }
 .sprig--br { bottom: -10px; right: -10px; transform: scale(-1, -1); }
 .letter-title { position: relative; z-index: 3; text-align: center; font-size: clamp(2.4rem, 1.6rem + 3.6vw, 3.9rem); color: var(--cranberry); margin-bottom: 1.4rem; text-wrap: balance; }
 .letter-body { position: relative; z-index: 3; }
+.letter-art { width: min(300px, 78%); height: auto; margin: 0 auto 1.6rem; }
 .letter-body p { font: 400 clamp(1.02rem, .96rem + .35vw, 1.18rem)/1.92 var(--f-body); color: #4a1d2b; margin-bottom: 1.25em; text-align: left; hyphens: none; -webkit-hyphens: none; text-wrap: pretty; }
 .letter-body p:last-child { margin-bottom: 0; }
-.letter-body p:first-child::first-letter {
+.letter-body p:first-of-type::first-letter {
   float: left; font: 500 3.6em/.78 var(--f-display); color: var(--cranberry); padding: .06em .1em 0 0;
 }
 
@@ -509,6 +510,22 @@ html.js:not(.intro-seen) .stage { display: grid; }
 @media (min-width: 1000px) {
   .hang--letter { display: block; }
 }
+
+/* ==========================================================================
+   Section paging — each section is a full "page" that snaps into view
+   ========================================================================== */
+html { scroll-snap-type: y mandatory; }
+.hero, .letter, .countdown, .details, .closing {
+  min-height: 100vh; min-height: 100svh;
+  scroll-snap-align: start; scroll-snap-stop: normal;
+}
+.letter, .countdown, .details, .closing { display: flex; flex-direction: column; justify-content: center; }
+.letter > .sheet, .countdown > .countdown-inner, .details > .frame { width: 100%; }
+.letter > .sheet { margin-top: 0; }
+.closing { justify-content: flex-start; }
+.closing .scene { flex: none; margin-top: auto; width: min(86vw, 640px, calc((100svh - 17rem) * 1.1)); }
+.closing .foot { margin-top: 0; }
+html.is-locked { scroll-snap-type: none; }
 
 /* ==========================================================================
    Keyframes
