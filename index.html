@@ -207,34 +207,36 @@
         <h2 class="script details-title" id="details-title" data-reveal>Save the evening</h2>
         <img class="divider" src="assets/img/divider.svg" alt="" width="320" height="36" aria-hidden="true" data-reveal style="--d:.1s">
 
-        <p class="date" data-reveal style="--d:.2s">
-          <span class="sr-only">Date: </span>
-          <span class="label date-week" data-bind="weekday">Thursday</span>
-          <span class="date-day" data-bind="day">24</span>
-          <span class="label date-month" data-bind="monthYear">December 2026</span>
-        </p>
-
-        <dl class="info">
-          <div class="info-item" data-reveal style="--d:.3s">
+        <div class="when">
+          <p class="date" data-reveal style="--d:.2s">
+            <span class="sr-only">Date: </span>
+            <span class="label date-week" data-bind="weekday">Thursday</span>
+            <span class="date-day" data-bind="day">24</span>
+            <span class="label date-month" data-bind="monthYear">December 2026</span>
+          </p>
+          <dl class="time" data-reveal style="--d:.3s">
             <img src="assets/img/icon-clock.svg" alt="" width="48" height="48" aria-hidden="true">
             <dt class="label">Time</dt>
             <dd data-bind="time">8 PM onwards</dd>
-          </div>
-          <div class="info-item" data-reveal style="--d:.4s">
+          </dl>
+        </div>
+
+        <div class="where" data-reveal style="--d:.4s">
+          <dl class="where-text">
             <img src="assets/img/icon-pin.svg" alt="" width="48" height="48" aria-hidden="true">
             <dt class="label">Venue</dt>
             <dd class="venue">
               <span data-bind="venue">House number 3067, Sector 57, Gurgaon</span>
               <span class="venue-landmark">Landmark: <span data-bind="landmark">MKM MARKET</span></span>
-              <a class="map-card" id="map-link" href="https://maps.app.goo.gl/P21AtjnLuJP2MUo57" target="_blank" rel="noopener" aria-label="Open the venue location in Google Maps (opens in a new tab)">
-                <img src="assets/img/map-card.svg" alt="" width="400" height="240">
-                <span class="map-card-cap"><span>Open in Google Maps</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-              </a>
             </dd>
-          </div>
-        </dl>
+          </dl>
+          <a class="map-card" id="map-link" href="https://maps.app.goo.gl/P21AtjnLuJP2MUo57" target="_blank" rel="noopener" aria-label="Open the venue location in Google Maps (opens in a new tab)">
+            <img src="assets/img/map-card.svg" alt="" width="400" height="240">
+            <span class="map-card-cap"><span>Open in Google Maps</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
 
-        <div class="cal" data-reveal style="--d:.6s">
+        <div class="cal" data-reveal style="--d:.5s">
           <button class="btn" type="button" id="add-to-calendar">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.6l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 14.8l2.1-.3z"/></svg>
             <span>Add to Calendar</span>
